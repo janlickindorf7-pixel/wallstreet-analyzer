@@ -17,7 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 app = ["streamlit", "plotly"]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "mypy", "pandas-stubs"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/stock_pipeline"]
@@ -29,3 +29,10 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 88
 target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = ["yfinance", "yfinance.*"]
+ignore_missing_imports = true
