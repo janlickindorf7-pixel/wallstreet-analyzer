@@ -14,7 +14,7 @@ def styl(fig):
         template="plotly_dark",
         paper_bgcolor="#1E2530",
         plot_bgcolor="#1E2530",
-        font=dict(color="#FAFAFA"),
+        font={"color": "#FAFAFA"},
         hovermode="x unified",
     )
     return fig
@@ -80,7 +80,13 @@ fig = px.line(
 )
 fig.for_each_trace(lambda t: t.update(name=NAZWY_LINII.get(t.name, t.name)))
 fig.update_layout(
-    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    legend={
+        "orientation": "h",
+        "yanchor": "bottom",
+        "y": 1.02,
+        "xanchor": "right",
+        "x": 1,
+    }
 )
 st.plotly_chart(styl(fig), use_container_width=True)
 
@@ -122,7 +128,9 @@ fig.add_trace(
     go.Bar(x=spolka_okres["date"], y=spolka_okres["histogram"], name="Histogram")
 )
 fig.add_trace(
-    go.Scatter(x=spolka_okres["date"], y=spolka_okres["macd"], mode="lines", name="MACD")
+    go.Scatter(
+        x=spolka_okres["date"], y=spolka_okres["macd"], mode="lines", name="MACD"
+    )
 )
 fig.add_trace(
     go.Scatter(

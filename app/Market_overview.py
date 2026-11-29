@@ -1,14 +1,17 @@
-import streamlit as st
 import pandas as pd
 import plotly.express as px
-from stock_pipeline.load import load_indicators 
+import streamlit as st
+
+from stock_pipeline.load import load_indicators
 
 st.title("📊 Market Overview")
 st.subheader("Comparison of Top 10 Stocks")
 
+
 @st.cache_data
 def wczytaj_wskazniki():
     return load_indicators()
+
 
 dane = wczytaj_wskazniki()
 
@@ -48,10 +51,7 @@ fig = px.bar(
     x=volatility_all.index,
     y=volatility_all.values,
     title="Volatility of Top 10 Stocks",
-    labels={
-        "x": "Stock",
-        "y": "Volatility (%)"
-    }
+    labels={"x": "Stock", "y": "Volatility (%)"},
 )
 
 st.plotly_chart(fig, use_container_width=True)
@@ -64,10 +64,7 @@ fig = px.bar(
     x=average_volume_all.index,
     y=average_volume_all.values,
     title="Average Trading Volume of Top 10 Stocks",
-    labels={
-        "x": "Stock",
-        "y": "Average Daily Volume"
-    }
+    labels={"x": "Stock", "y": "Average Daily Volume"},
 )
 
 st.plotly_chart(fig, use_container_width=True)
